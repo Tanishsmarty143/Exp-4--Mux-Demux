@@ -15,10 +15,122 @@ Boolean Functions
 <img width="575" height="65" alt="image" src="https://github.com/user-attachments/assets/04c2d90c-0b6b-4b35-b603-d0e10e1e4f00" />
 
 ## Design / RTL Program
+//geditmux_demux.v
+
+modulemux2to1(
+
+    input wireA, //inputline0
+
+    input wireB, //inputline1
+
+    input wireS, //selectline
+
+    outputwireY //output
+
+);
+
+    assignY=(~S&A)|(S&B);
+
+ endmodule
+
+moduledemux1to2(
+
+    input wireD, //datainput
+
+    input wireS, //selectline
+
+    outputwireY0, //outputline0
+
+    outputwireY1 //outputline1
+
+);
+
+    assignY0=(~S)&D;
+
+    assignY1=S&D;
+
+ endmodule
+
 
 
 ## **Testbench Program
+//gedittb4.v
 
+moduletb4;
+
+    reg A,B,S,D;
+
+    wireY;
+
+    wireY0,Y1;
+
+//Instantiatethe2:1Multiplexer
+
+mux2to1mux_uut(
+
+    .A(A),
+
+    .B(B),
+
+    .S(S),
+
+    .Y(Y)
+
+);
+
+//Instantiatethe1:2Demultiplexer
+
+demux1to2demux_uut(
+
+    .D(D),
+
+    .S(S),
+
+    .Y0(Y0),
+
+    .Y1(Y1)
+
+);
+
+initialbegin
+
+    //----VCDdumpsetup----
+
+    $dumpfile("mux_demux.vcd"); //nameoftheVCDfiletobegenerated
+
+    $dumpvars(0,tb4); //dumpallsignalsinthistestbenchhierarchy
+
+    //----Applyallinputcombinations----
+
+    $monitor("Time=%0tS=%bA=%bB=%bY=%b|D=%bY0=%bY1=%b",
+
+       $time,S,A,B,Y,D,Y0,Y1);
+
+    //MUXselect=0->YshouldfollowA
+ 
+    S=0;A=0;B=0;D=0;#10;
+
+    S=0;A=0;B=1;D=1;#10;
+
+    S=0;A=1;B=0;D=1;#10;
+
+    S=0;A=1;B=1;D=0;#10;
+
+    //MUXselect=1->YshouldfollowB
+
+    S=1;A=0;B=0;D=0;#10;
+
+    S=1;A=0;B=1;D=1;#10;
+
+    S=1;A=1;B=0;D=1;#10;
+
+    S=1;A=1;B=1;D=0;#10;
+
+    #10$finish;
+
+    end
+
+endmodule
 
 
 ## Truth Table
@@ -84,6 +196,8 @@ The 2:1 Multiplexer and 1:2 Demultiplexer were realized using Verilog HDL:
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 
 ## Output
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-03 at 01 28 35" src="https://github.com/user-attachments/assets/6c1370fe-584d-480b-a5c2-abad9995304d" />
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-03 at 01 28 49 (1)" src="https://github.com/user-attachments/assets/7e897719-9b1b-4ee7-a105-823bfc9a4544" />
 
 
 ## Viva-Voce Questions
